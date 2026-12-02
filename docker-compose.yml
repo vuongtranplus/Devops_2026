@@ -1,0 +1,25 @@
+services:
+  auth-service:
+    build: ./auth-service
+    container_name: vimaru-auth-service
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: vimaru-news-backend
+    ports:
+      - "4000:4000"
+    depends_on:
+      - auth-service
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: vimaru-news-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
