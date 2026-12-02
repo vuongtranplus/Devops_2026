@@ -1,14 +1,15 @@
-# Node.js dependencies
-node_modules/
-
-# Build output
-dist/
-build/
-
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
 
 # Logs
 *.log
